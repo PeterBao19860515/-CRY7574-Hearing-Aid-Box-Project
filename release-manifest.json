@@ -1,10 +1,10 @@
 {
   "distribution": {
     "path": "dist/CRY7574 Hearing Aid Box Measurement Manage Software.html",
-    "sha256": "5044073c4f51f9a67277e12b6a47356cffcbdba2aefaee1fbc8bc216a411a8dd"
+    "sha256": "f1de0e9c64904da622f9e2307e7f482f864af806c92ec9df1515a92ae3cbaad4"
   },
   "inputs": {
-    "VERSION": "f5e5c9534532840fcd45bb002e69ed85c61dba2753450e26b448b7df1481e24d",
+    "VERSION": "d1b77b88f4b9f675a900e4143ac768a21218623cfe1703ca43162388c3271bd6",
     "mcp/server.mjs": "07e5cdcfbfc054f834d91bf881970283b95ee9c678a37d3aa94456277ee5b249",
     "mcp/tools.mjs": "ae781c3544809e8fc37789ee294cdeb52d4123972c6d5393e0ee539fec5a8d05",
     "portable/appearance.js": "b6308a425a7491b80f1df1d2770adc75cd3d52f55248d71e16c44f19754ec6b0",
@@ -12,8 +12,11 @@
     "portable/axis-inputs.js": "bd0f039046fab0a2018728c9e8ca21aa14581e2ae4bce80e8a78b138f60e52f4",
     "portable/axis-ticks.js": "da6dac2baa9c99395bf3c11a3a58c8e2a9d275ad7f9ac12624ec08c698096564",
     "portable/bilingual.js": "39e58cb248e5e763e65f96068a42b56c1d42fcb9e72fe48e340344d65b4f80ef",
-    "portable/build_portable.py": "3666235662ee70c581f3626b2c5a08ba5bb25fbdacae2f3540f7ffbd40c4d4ae",
+    "portable/build_portable.py": "69efd00e560add9ff7af8fd2ee605c35963d6a8d09c1ad51ae01cb3942904b22",
     "portable/comparisons.js": "e2aa7d29f9803723f4143c4fe5671592a8d4dc794e1c0932743b867da404dbf4",
+    "portable/daily-store.js": "1f08dd97a30186c19d42896f0075a09775cf9bcdf4f9a765f667027470884413",
+    "portable/daily-tests.css": "931ff6f22595c97fd39cf507b1b222ab8ae8aaee310c6b412c1633308777663f",
+    "portable/daily-tests.js": "2bfce3716317ace49d9b87105145b8fb47e2599f2ab11ad2d7853450c8f3dce3",
     "portable/display.js": "4173e97b4d350ae221d902827520b35b9b56f02a911692f72bb2b2e9e41a6a19",
     "portable/document-index.js": "2c2d5605514930f5e36e28e87643207c73afed972e868a7b371cd06b619dc783",
     "portable/environment-media.js": "60ed4f59ba2a340d710982cb7d77b21254af16dea683892d4248882861111368",
@@ -29,17 +32,17 @@
     "portable/overall-plan.js": "8df9b0cc604a737ebe04af11026c21aede028a18c99170dfa2032c0760567fc7",
     "portable/plot.js": "a5df617d52d35ae333a54c52530c5c58d7be29455353fa7af9439396785261c1",
     "portable/requirements.js": "b09799d467bc0a69efff67950c7f3ed88b4b1c5091dbad22386443a2adc0116d",
-    "portable/runtime.js": "1ed6e3dd8bfb8f867936a7238f66724fafcdb2e56909e5d3cafd07865a037acd",
+    "portable/runtime.js": "cdc78cb04bf29e1f212395860afb50bbe2a75cdcefaf257b3c6f5c460cfe3339",
     "portable/specifications.js": "0202bc8c3e0cf2518c3a12c6fdbc04d95c3fd6731162e33f24b316974b5911d0",
     "portable/theme.css": "45a3b84e408d706a006764b5a763d67f00f93de33362bc6e4c3cee5292c95707",
     "portable/theme.js": "c51c307af06174708288c89fab72e3b3e01f0c86ffec58e50da78762d66b34b5",
     "portable/workspace-exports.js": "e3a2f018db7c65e4f1fd023a77c07ee33c26d4434fe739c0bf67d25c7fbe15a1",
     "portable/workspace-tools.js": "03032cb8250d9e49048e84c3c8c0bb26fedc03f7f4857263f2b29edc939e93dd",
     "portable/workspace.css": "9489ccac0919cf76a77065c19c6cab323c3bc1b2e07dc947e0d08307a4f573ff",
-    "portable/workspace.html": "36fd75537a26e03d8e4ca733e52f697ab77d7a43a3fd53580038d6b3be8ff9a1",
-    "portable/workspace.js": "5e00c9e84ee8387de0ba6194705b3f178c23d9ef5c0f64aae456027c38e9f66d",
+    "portable/workspace.html": "0232ebf1032cf365b7f2516a5b69bd6c5256124abca07153d4ae9200d2aaa1a0",
+    "portable/workspace.js": "3d295470aa429fda7aa139641936e842c0e44c2742fbb909fb5e2178a8bf3e0a",
     "portable/zoom.css": "005439b7f5fcfb595a8e72ae2465ee363e32fe3cdfc4bceb03c1e2ccbc9095f1",
     "portable/zoom.js": "80b6ca7c858dee822459c900dd25fe96af165291f0d46355a0935d099dce92ee"
   },
-  "version": "1.0.3"
+  "version": "1.0.4"
 }

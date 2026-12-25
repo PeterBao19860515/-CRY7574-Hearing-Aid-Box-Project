@@ -60,7 +60,7 @@ def main():
     html = html.replace('__APP_VERSION__', version)
     logo = (ROOT / 'portable/assets/crysound-logo.png').read_bytes()
     html = html.replace('__CRYSOUND_LOGO__', 'data:image/png;base64,' + base64.b64encode(logo).decode('ascii'))
-    html = html.replace('<!--WORKSPACE_STYLE-->', '<style>' + '\n'.join((ROOT / 'portable' / name).read_text(encoding='utf-8') for name in ['workspace.css', 'theme.css']) + '</style>')
+    html = html.replace('<!--WORKSPACE_STYLE-->', '<style>' + '\n'.join((ROOT / 'portable' / name).read_text(encoding='utf-8') for name in ['workspace.css', 'theme.css', 'daily-tests.css']) + '</style>')
     scripts = '<script type="application/json" id="portable-seed">' + seed_json + '</script>'
     pdf_dir = ROOT / 'portable/vendor/pdfjs'
     encoded = lambda file: base64.b64encode(file.read_bytes()).decode('ascii')
@@ -78,8 +78,11 @@ def main():
     }
     scripts += '<script type="application/json" id="document-index-assets">' + json.dumps(pdf_assets, separators=(',', ':')).replace('<', '\\u003c') + '</script>'
 
-    for name in ['theme.js', 'display.js', 'appearance.js', 'limits.js', 'document-index.js', 'runtime.js', 'axis-ticks.js', 'axis-inputs.js', 'plot.js', 'workspace-tools.js', 'workspace-exports.js', 'comparisons.js', 'environment-media.js', 'specifications.js', 'requirements.js', 'overall-plan.js', 'i18n.js', 'bilingual.js', 'workspace.js', 'mcp-bridge.js']:
-        scripts += '<script>' + inline((ROOT / 'portable' / name).read_text(encoding='utf-8')) + '</script>'
+    for name in ['theme.js', 'display.js', 'appearance.js', 'limits.js', 'document-index.js', 'runtime.js', 'axis-ticks.js', 'axis-inputs.js', 'plot.js', 'workspace-tools.js', 'workspace-exports.js', 'comparisons.js', 'environment-media.js', 'specifications.js', 'requirements.js', 'overall-plan.js', 'i18n.js', 'bilingual.js', 'daily-tests.js', 'workspace.js', 'mcp-bridge.js']:
+        code = (ROOT / 'portable' / name).read_text(encoding='utf-8')
+        if name == 'runtime.js':
+            code = code.replace('/*DAILY_STORE*/', (ROOT / 'portable/daily-store.js').read_text(encoding='utf-8'))
+        scripts += '<script>' + inline(code) + '</script>'
     html = html.replace('<!--WORKSPACE_SCRIPTS-->', scripts)
     output = args.output.expanduser() if args.output else ROOT / NAME
     output.parent.mkdir(parents=True, exist_ok=True)
