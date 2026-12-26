@@ -24,3 +24,63 @@
 #dailyPages{justify-content:center}
 #dailyView h2{margin:24px 0 12px;font-size:18px}
 #dailyView p,.daily-drop small{color:var(--text-muted,#504764)}
+.daily-card-heading,.dt-head,.dt-switch,.dt-files,.dt-page,.dt-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.daily-card-heading h3,.dt-head h2{flex:1 1 240px;margin:0;overflow-wrap:anywhere}
+.daily-card-heading,.dt-head,.dt-switch{justify-content:space-between}
+#dailyData{width:min(1260px,96vw);max-width:96vw;max-height:94vh;max-height:94dvh;padding:20px;background:var(--surface,#fff);border:1px solid var(--line);border-radius:16px;color:var(--ink);overflow:auto;overscroll-behavior:contain}
+#dailyData[open],#dailyData :is(.dt-content,.dt-sheet){display:flex;flex-direction:column;min-height:0;gap:10px}
+#dailyData[open]{height:min(890px,94vh);height:min(890px,94dvh)}
+#dailyData :is(.dt-content,.dt-sheet){flex:1 1 auto}
+#dailyData .dt-head h2{font-size:17px;line-height:1.45}
+#dailyData .dt-files{padding:10px 12px;border-radius:9px;background:var(--surface-soft,#f6f4fc);color:var(--text-muted,#554c6d)}
+#dailyData .dt-files select{flex:1;min-width:80px;max-width:100%;font-weight:600}
+#dailyData .dt-badge{color:var(--accent-text,#5836ad);font-size:12px;font-weight:600}
+#dailyData .dt-switch{font-size:14px;font-weight:650}
+#dailyData .dt-tools{gap:7px}
+#dailyData .dt-tabs{flex-wrap:nowrap;overflow-x:auto;border-bottom:1px solid var(--line);padding:0 0 9px;min-height:44px;flex:none}
+#dailyData :is(.dt-tabs:empty,[hidden]){display:none}
+#dailyData button{min-height:32px;white-space:nowrap;font-size:12px;line-height:1.25;padding:7px 11px;flex:none}
+#dailyData :is(button,select,input):focus-visible{outline:2px solid var(--purple);outline-offset:-2px}
+#dailyData button[aria-pressed=true]:not(.dt-series){background:#6340b7;border-color:#6340b7;color:#fff}
+#dailyData button.dt-series{display:inline-flex;align-items:center;gap:6px}
+#dailyData .dt-series::before{content:"";width:11px;height:3px;border-radius:2px;background:var(--dt-color)}
+#dailyData button.dt-series[aria-pressed=true]{border-color:var(--dt-color);background:var(--surface-soft,#f9f8ff);font-weight:650}
+#dailyData button.dt-series[aria-pressed=false]::before{opacity:.25}
+#dailyData .dt-count{margin-inline-start:auto}
+#dailyData :is(.dt-axis,.dt-count,.dt-hint,details p){color:var(--text-muted,#554c6d);font-size:13px;line-height:1.6;margin-block:0}
+#dailyData .dt-scroll{border:1px solid var(--line);border-radius:10px;min-height:110px;max-height:100%;overflow:auto;overscroll-behavior:contain}
+#dailyData table{width:100%;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+#dailyData :is(th,td){text-align:center;white-space:pre;padding:9px 11px;vertical-align:middle;font-size:13px;line-height:1.4;border:0;border-bottom:1px solid var(--line);background:var(--surface,#fff);color:var(--ink);text-transform:none;letter-spacing:normal}
+#dailyData th{position:sticky;top:0;background:var(--surface-soft,#f5f3fa);font-weight:600;z-index:2}
+#dailyData :is(th,td):first-child{position:sticky;left:0;font-weight:600;z-index:1;background:var(--surface-soft,#f5f3fa)}
+#dailyData th:first-child{z-index:3}
+#dailyData tbody tr:last-child td{border:0}
+#dailyData tbody tr:hover td{background:var(--surface-soft,#f1ecfa)}
+#dailyData .dt-raw td:not(:first-child){text-align:left;max-width:430px;white-space:pre-wrap;overflow-wrap:anywhere}
+#dailyData :is(.dt-level,.dt-id){font-variant-numeric:tabular-nums;font-size:13px;font-weight:650;color:var(--accent-text,#5736ad)}
+#dailyData .dt-id{min-width:54px}
+#dailyData .dt-level{color:var(--ink)}
+#dailyData .dt-page{justify-content:center}
+#dailyData summary{cursor:pointer;font-weight:600;color:var(--accent-text,#5736ad)}
+#dailyData details{overflow:auto;min-height:25px;max-height:28vh;line-height:1.6}
+#dailyData details p{margin:6px 0}
+#dailyData .dt-chart{flex:none;overflow-x:auto}
+#dailyData .dt-chart:not([hidden])+.dt-sheet{min-height:120px}
+#dailyData .dt-chart svg{display:block;margin:auto;width:100%;max-height:clamp(175px,29vh,242px);min-width:625px}
+#dailyData .dt-chart text{fill:var(--ink);font-size:12px}
+@media(max-height:820px){
+  #dailyData{padding:12px}
+  #dailyData[open],#dailyData :is(.dt-content,.dt-sheet){gap:7px}
+  #dailyData .dt-files{padding:5px 9px}
+}
+@media(max-width:760px),(max-height:700px){
+  #dailyData{padding:12px}
+  #dailyData .dt-head{position:sticky;top:-12px;z-index:4;background:var(--surface,#fff);padding:6px 0}
+  #dailyData .dt-head h2{font-size:14px;flex:1 1 120px}
+  #dailyData .dt-scroll{min-height:230px;max-height:54vh}
+  #dailyData :is(.dt-content,.dt-sheet){flex:none}
+  #dailyData .dt-chart{min-height:auto}
+  #dailyData .dt-tools{flex-wrap:nowrap;overflow-x:auto;min-height:38px}
+  #dailyData .dt-count{white-space:nowrap}
+  #dailyData :is(th,td){font-size:12px;padding:7px}
+}

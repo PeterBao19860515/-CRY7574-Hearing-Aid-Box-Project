@@ -68,10 +68,10 @@ def main():
         'version': '5.6.205',
         'main': encoded(pdf_dir / 'pdf.min.mjs'),
         'worker': encoded(pdf_dir / 'pdf.worker.min.mjs'),
-        'licenses': {str(file.relative_to(pdf_dir)): file.read_text(encoding='utf-8')
+        'licenses': {file.relative_to(pdf_dir).as_posix(): file.read_text(encoding='utf-8')
                      for file in sorted(pdf_dir.rglob('*')) if file.is_file()
                      and (file.name.startswith('LICENSE') or file.name == 'SOURCE.md')},
-        'files': {str(file.relative_to(pdf_dir)): encoded(file)
+        'files': {file.relative_to(pdf_dir).as_posix(): encoded(file)
                   for folder in ['cmaps', 'standard_fonts']
                   for file in sorted((pdf_dir / folder).iterdir()) if file.is_file()
                   and file.suffix in ['.bcmap', '.pfb', '.ttf']},
@@ -81,12 +81,14 @@ def main():
     for name in ['theme.js', 'display.js', 'appearance.js', 'limits.js', 'document-index.js', 'runtime.js', 'axis-ticks.js', 'axis-inputs.js', 'plot.js', 'workspace-tools.js', 'workspace-exports.js', 'comparisons.js', 'environment-media.js', 'specifications.js', 'requirements.js', 'overall-plan.js', 'i18n.js', 'bilingual.js', 'daily-tests.js', 'workspace.js', 'mcp-bridge.js']:
         code = (ROOT / 'portable' / name).read_text(encoding='utf-8')
         if name == 'runtime.js':
-            code = code.replace('/*DAILY_STORE*/', (ROOT / 'portable/daily-store.js').read_text(encoding='utf-8'))
+            code = code.replace('/*DAILY_STORE*/', '\n'.join(
+                (ROOT / 'portable' / part).read_text(encoding='utf-8')
+                for part in ('daily-store.js', 'daily-table.js')))
         scripts += '<script>' + inline(code) + '</script>'
     html = html.replace('<!--WORKSPACE_SCRIPTS-->', scripts)
     output = args.output.expanduser() if args.output else ROOT / NAME
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(html, encoding='utf-8')
+    output.write_bytes(html.encode('utf-8'))
     print(output.resolve())
     print(f'{output.stat().st_size:,} bytes; V{version}; {mode}; standalone offline workspace')
 

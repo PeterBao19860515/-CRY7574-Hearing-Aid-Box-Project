@@ -1,10 +1,10 @@
 {
   "distribution": {
     "path": "dist/CRY7574 Hearing Aid Box Measurement Manage Software.html",
-    "sha256": "f1de0e9c64904da622f9e2307e7f482f864af806c92ec9df1515a92ae3cbaad4"
+    "sha256": "7688bdcd7e85bec9283446e27551d1458caf0d5d6bf8944cbb0a205025abb716"
   },
   "inputs": {
-    "VERSION": "d1b77b88f4b9f675a900e4143ac768a21218623cfe1703ca43162388c3271bd6",
+    "VERSION": "8c54bfab7f1ae9bd1a7148eae41e7b0a8f4ad3726e0cac70f823a2d45db9e60c",
     "mcp/server.mjs": "07e5cdcfbfc054f834d91bf881970283b95ee9c678a37d3aa94456277ee5b249",
     "mcp/tools.mjs": "ae781c3544809e8fc37789ee294cdeb52d4123972c6d5393e0ee539fec5a8d05",
     "portable/appearance.js": "b6308a425a7491b80f1df1d2770adc75cd3d52f55248d71e16c44f19754ec6b0",
@@ -12,11 +12,12 @@
     "portable/axis-inputs.js": "bd0f039046fab0a2018728c9e8ca21aa14581e2ae4bce80e8a78b138f60e52f4",
     "portable/axis-ticks.js": "da6dac2baa9c99395bf3c11a3a58c8e2a9d275ad7f9ac12624ec08c698096564",
     "portable/bilingual.js": "39e58cb248e5e763e65f96068a42b56c1d42fcb9e72fe48e340344d65b4f80ef",
-    "portable/build_portable.py": "69efd00e560add9ff7af8fd2ee605c35963d6a8d09c1ad51ae01cb3942904b22",
+    "portable/build_portable.py": "fc4925f0a94f5d220d17829dbbff0160021748bb25be2342cf32026d885dc3e5",
     "portable/comparisons.js": "e2aa7d29f9803723f4143c4fe5671592a8d4dc794e1c0932743b867da404dbf4",
     "portable/daily-store.js": "1f08dd97a30186c19d42896f0075a09775cf9bcdf4f9a765f667027470884413",
-    "portable/daily-tests.css": "931ff6f22595c97fd39cf507b1b222ab8ae8aaee310c6b412c1633308777663f",
-    "portable/daily-tests.js": "2bfce3716317ace49d9b87105145b8fb47e2599f2ab11ad2d7853450c8f3dce3",
+    "portable/daily-table.js": "9d1d7852c7e8acf7bf1c904f256bbe8b21441fc20bf9987e1957ed168a1ff784",
+    "portable/daily-tests.css": "e411b6d47c8bf6d48fd1ca7b84b104448f1db189c0942cb0de82a16375ad9f99",
+    "portable/daily-tests.js": "f22d9b3639d4b836e23233468cc2a94bbdec6ee54c525ac3e52c10ffe74d66e3",
     "portable/display.js": "4173e97b4d350ae221d902827520b35b9b56f02a911692f72bb2b2e9e41a6a19",
     "portable/document-index.js": "2c2d5605514930f5e36e28e87643207c73afed972e868a7b371cd06b619dc783",
     "portable/environment-media.js": "60ed4f59ba2a340d710982cb7d77b21254af16dea683892d4248882861111368",
@@ -44,5 +45,5 @@
     "portable/zoom.css": "005439b7f5fcfb595a8e72ae2465ee363e32fe3cdfc4bceb03c1e2ccbc9095f1",
     "portable/zoom.js": "80b6ca7c858dee822459c900dd25fe96af165291f0d46355a0935d099dce92ee"
   },
-  "version": "1.0.4"
+  "version": "1.0.5"
 }

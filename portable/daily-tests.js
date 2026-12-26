@@ -17,10 +17,11 @@ window.DailyTests=(function(){
     function action(label,handler){
       const btn=element('button',label);btn.type='button';btn.onclick=handler;return btn;
     }
+    const tables=window.DailyTable.create({request,t,action,element});
     function layout(){
       tab.textContent=t('每日测试','Daily tests');quick.textContent=t('上传测试记录','Log a test');
       root.innerHTML='<div class="section-heading"><div><h1>'+tab.textContent+'</h1><p>'+
-        t('按实际测试日期归档。原始文件按原样保存，绘图请使用数据工作区的导入功能。','Grouped by test date. Originals are archived unchanged. Use Data workspace to import curves for plotting.')+
+        t('按测试日期归档。点击“查看数据”可直接查阅 Excel、CSV 和 TSV 表格，原件保持不变。','Grouped by test date. View data opens XLSX, CSV and TSV tables without changing the originals.')+
         '</p></div><button class="primary" id="dailyNew">＋ '+quick.textContent+'</button></div>'+
         '<div class="daily-filter"><label>'+t('测试日期','Test date')+'<input id="dailyDate" type="date"></label><button id="dailyToday">'+t('今天','Today')+'</button><button id="dailyReset">'+t('全部日期','All dates')+'</button><label>'+t('搜索记录','Search records')+'<input id="dailySearch" type="search" placeholder="'+t('测试人、项目、文件名或备注','Tester, test, filename or notes')+'"></label></div>'+
         '<p id="dailyCount" aria-live="polite"></p><div id="dailyRows"></div><div id="dailyPages"></div>';
@@ -121,11 +122,19 @@ window.DailyTests=(function(){
       for(const row of rows.slice(page*25,page*25+25)){
         if(row.date!==date){date=row.date;list.append(element('h2',date));}
         const card=element('article','','daily-card');
-        card.append(element('h3',row.title),element('p',t('测试人 ','Tester ')+row.tester+'　·　'+t('上传时间 ','Uploaded ')+new Date(row.createdAt).toLocaleString()));
+        const heading=element('div','','daily-card-heading');
+        heading.append(element('h3',row.title));
+        const first=row.files.find(tables.supports);
+        if(first){
+          const openTable=action(t('查看数据','View data'),()=>tables.open(row,first));
+          openTable.classList.add('primary');heading.append(openTable);
+        }
+        card.append(heading,element('p',t('测试人 ','Tester ')+row.tester+'　·　'+t('上传时间 ','Uploaded ')+new Date(row.createdAt).toLocaleString()));
         if(row.notes)card.append(element('p',row.notes,'daily-notes'));
         for(const f of row.files){
           const line=element('div','','daily-file');
           line.append(element('strong',labels[f.kind]),element('span',f.name+' · '+size(f)));
+          if(tables.supports(f))line.append(action(t('查看表格','View table'),()=>tables.open(row,f)));
           if(f.kind!=='raw')line.append(action(t('预览','Preview'),e=>fileAction(e.currentTarget,row,f,true)));
           line.append(action(t('下载原件','Download'),e=>fileAction(e.currentTarget,row,f,false)));card.append(line);
         }

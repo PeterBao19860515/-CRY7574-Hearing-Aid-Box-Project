@@ -107,7 +107,7 @@ class Reader:
         if self.commit:
             names = git('ls-tree', '-r', '--name-only', self.commit).stdout.decode().splitlines()
         else:
-            names = ['VERSION'] + [str(p.relative_to(ROOT)) for directory in ['portable', 'mcp']
+            names = ['VERSION'] + [p.relative_to(ROOT).as_posix() for directory in ['portable', 'mcp']
                                   for p in (ROOT / directory).rglob('*') if p.is_file()]
         return sorted(name for name in names if input_path(name))
 
@@ -141,12 +141,12 @@ def prepare(base):
     current = version((ROOT / 'VERSION').read_bytes()) if (ROOT / 'VERSION').exists() else baseline(base)
     if current not in {baseline(base), expected}:
         raise ValueError(f'Unexpected local V{current}; expected baseline V{baseline(base)} or prepared V{expected}')
-    (ROOT / 'VERSION').write_text(expected + '\n', encoding='utf-8')
+    (ROOT / 'VERSION').write_bytes((expected + '\n').encode('utf-8'))
     # Repeating a failed release preparation is idempotent: the same remote base gives the same patch.
     subprocess.run([sys.executable, str(ROOT / 'portable/build_portable.py')], cwd=ROOT, check=True)
     subprocess.run([sys.executable, str(ROOT / 'portable/build_portable.py'), '--empty', '--output',
                     str(ROOT / DIST)], cwd=ROOT, check=True)
-    (ROOT / MANIFEST).write_text(json.dumps(make_manifest(Reader()), indent=2, sort_keys=True) + '\n', encoding='utf-8')
+    (ROOT / MANIFEST).write_bytes((json.dumps(make_manifest(Reader()), indent=2, sort_keys=True) + '\n').encode('utf-8'))
     return verify(base)
 
 
