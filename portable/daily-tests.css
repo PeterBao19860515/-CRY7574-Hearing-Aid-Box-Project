@@ -14,6 +14,28 @@
 .daily-file{border-top:1px solid var(--line);padding:9px 0;min-width:0}
 .daily-file span{flex:1 1 155px;min-width:0}
 .daily-file strong{color:var(--accent-text,#5933ae);min-width:76px}
+#dailyReport{width:min(1480px,96vw);height:94vh;height:94dvh;max-height:100dvh;max-width:100vw;box-sizing:border-box;padding:0;overflow:hidden;overscroll-behavior:contain;background:var(--surface,#fff);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 65px #15112b30}
+#dailyReport[open]{display:flex;flex-direction:column}
+#dailyReport.dr-wide{width:100vw;height:100vh;height:100dvh;border:0;border-radius:0}
+#dailyReport::backdrop{background:#19132d70}
+#dailyReport .dr-head{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+#dailyReport .dr-head strong{font-size:13px;color:var(--accent-text,#5933ae)}
+#dailyReport h2{font-size:15px;line-height:1.35;min-width:0;flex:1 1 200px;margin:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#dailyReport button{min-height:32px;padding:6px 11px;font-size:13px;line-height:1.35}
+#dailyReport .dr-export{color:var(--accent-text,#5933ae);font-size:13px;line-height:1.4;text-underline-offset:3px}
+#dailyReport .dr-note{padding:10px 16px;font-size:14px;background:var(--surface-soft,#f6f4fc)}
+#dailyReport .dr-note[hidden]{display:none}
+#dailyReport iframe{display:block;min-height:0;width:100%;flex:1 1 auto;border:0;background:#fff;color-scheme:light}
+@media(max-width:760px){
+  #dailyReport{width:100vw;height:100vh;height:100dvh;border:0;border-radius:0}
+  #dailyReport .dr-head{padding:8px 10px;gap:7px}
+  #dailyReport h2{order:-1;flex:1 0 100%;font-size:13px}
+  #dailyReport .dr-head strong{margin-right:auto}
+  #dailyReport .dr-export:not([hidden]){order:1;flex:1 0 100%;text-align:right}
+  #dailyReport button[aria-pressed]{display:none}
+  .daily-card .daily-file span{flex-basis:calc(100% - 100px)}
+  .daily-card .daily-file button{flex:1}
+}
 .daily-drop{background:var(--bg);border:1px dashed var(--purple);border-radius:10px;padding:16px;text-align:center}
 #dailyForm input[hidden]{display:none}
 #dailyForm label,.daily-filter label{display:grid;gap:6px;color:var(--ink);font-size:13px}

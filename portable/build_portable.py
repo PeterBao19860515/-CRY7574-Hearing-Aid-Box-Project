@@ -78,7 +78,7 @@ def main():
     }
     scripts += '<script type="application/json" id="document-index-assets">' + json.dumps(pdf_assets, separators=(',', ':')).replace('<', '\\u003c') + '</script>'
 
-    for name in ['theme.js', 'display.js', 'appearance.js', 'limits.js', 'document-index.js', 'runtime.js', 'axis-ticks.js', 'axis-inputs.js', 'plot.js', 'workspace-tools.js', 'workspace-exports.js', 'comparisons.js', 'environment-media.js', 'specifications.js', 'requirements.js', 'overall-plan.js', 'i18n.js', 'bilingual.js', 'daily-tests.js', 'workspace.js', 'mcp-bridge.js']:
+    for name in ['theme.js', 'display.js', 'appearance.js', 'limits.js', 'document-index.js', 'runtime.js', 'axis-ticks.js', 'axis-inputs.js', 'plot.js', 'workspace-tools.js', 'workspace-exports.js', 'comparisons.js', 'environment-media.js', 'specifications.js', 'requirements.js', 'overall-plan.js', 'i18n.js', 'bilingual.js', 'daily-report.js', 'daily-tests.js', 'workspace.js', 'mcp-bridge.js']:
         code = (ROOT / 'portable' / name).read_text(encoding='utf-8')
         if name == 'runtime.js':
             code = code.replace('/*DAILY_STORE*/', '\n'.join(
