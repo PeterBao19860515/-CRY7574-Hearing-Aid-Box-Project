@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare and verify one patch-version increment per published branch push."""
+"""Prepare and verify one version increment per published branch push."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -40,8 +40,7 @@ def baseline(ref):
 
 
 def next_version(ref):
-    major, minor, patch = map(int, baseline(ref).split('.'))
-    return f'{major}.{minor}.{patch + 1}'
+    return next_version_from_value(baseline(ref))
 
 
 def committed_release_versions(base, commit):
@@ -85,6 +84,8 @@ def expected_candidate_version(base, commit=None):
 
 def next_version_from_value(value):
     major, minor, patch = map(int, value.split('.'))
+    if patch >= 10:
+        return f'{major}.{minor + 1}.0'
     return f'{major}.{minor}.{patch + 1}'
 
 
@@ -165,10 +166,19 @@ def pre_push():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=['prepare', 'check', 'pre-push'])
+    parser.add_argument('action', choices=['prepare', 'check', 'pre-push', 'next'])
+    parser.add_argument('--current', help='Published version for next, e.g. V1.0.10')
     parser.add_argument('--base', help='Fetched remote commit (defaults to current upstream)')
     parser.add_argument('--commit', help='Check the committed snapshot instead of working files')
     args = parser.parse_args()
+    if args.action == 'next':
+        if not args.current or args.base or args.commit:
+            parser.error('next requires --current and no Git revision arguments')
+        current = re.sub(r'^V', '', args.current)
+        print(next_version_from_value(version(current.encode('utf-8'))))
+        return
+    if args.current is not None:
+        parser.error('--current only applies to next')
     if args.action == 'pre-push':
         pre_push()
     else:

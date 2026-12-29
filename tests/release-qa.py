@@ -80,4 +80,33 @@ with tempfile.TemporaryDirectory(prefix='cry7574-release-') as temporary:
     release('check', first_release, ok=False)
     checks.append('Malformed canonical VERSION is rejected')
 
+    def next_number(current):
+        return command([sys.executable, 'scripts/release.py', 'next', '--current', current])
+
+    assert next_number('V1.0.9') == '1.0.10'
+    assert next_number('1.0.10') == '1.1.0'
+    assert next_number('1.1.0') == '1.1.1'
+    assert next_number('2.9.10') == '2.10.0'
+    assert (work / 'VERSION').read_text().strip() == 'V1.0.2'
+    checks.append('Cloud version preview rolls over after 10 without changing offline VERSION')
+
+    (work / 'VERSION').write_text('1.0.9\n')
+    git('add', 'VERSION')
+    git('commit', '-m', 'Boundary fixture')
+    boundary = git('rev-parse', 'HEAD')
+    previous = boundary
+    for expected in ('1.0.10', '1.1.0', '1.1.1'):
+        release('prepare', previous)
+        if expected == '1.1.0':
+            release('prepare', previous)
+        assert (work / 'VERSION').read_text().strip() == expected
+        git('add', 'VERSION', 'release-manifest.json', 'dist')
+        git('commit', '-m', 'Release V' + expected)
+        head = git('rev-parse', 'HEAD')
+        command(['/bin/sh', '.githooks/pre-push', 'origin', 'https://example.invalid/fixture'],
+                input=f'refs/heads/fixture {head} refs/heads/fixture {previous}\n')
+        previous = head
+    release('check', boundary, extra=['--commit', previous])
+    checks.append('Preparation, retry, pre-push and merged history honor the 10-to-0 rollover')
+
 print({'checks': len(checks), 'results': checks})

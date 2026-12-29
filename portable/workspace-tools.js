@@ -14,6 +14,15 @@
     mount({request, refresh, getState, activeRecordId, enabledSeries, notify}) {
       if (mounted) throw Error('Workspace tools have already been mounted.');
       mounted = true;
+      // The shared host can replace the in-memory session. Keep this out of the offline UI.
+      if (window.__CRYCloudTransport && window.parent !== window) {
+        const reload = document.createElement('button');
+        reload.id = 'reloadCloudData';
+        reload.type = 'button';
+        reload.textContent = 'Reload cloud data';
+        reload.onclick = () => window.parent.postMessage({type: 'cry7574-reload'}, window.parent.location.origin);
+        $('#restoreBackup').after(reload);
+      }
       let reportDraft = null, openingReport = false, currentTab = 'reports', taskDraftRevision = null, taskDeleteTarget = null, taskSaving = false, taskDeleteBusy = false;
       const pages = {reports:0, progress:0, backups:0};
       let cardPage=0, cardDraftRevision=null, cardDeleteTarget=null, cardBusy=false;const taskPages=new Map();
